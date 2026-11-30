@@ -1,0 +1,2 @@
+{"ts": "2026-11-30T10:16:16+09:00", "intent": "20261130-setup-gennai-oss", "phase": "inception", "type": "instruction", "actor": "human", "summary": "源内OSSをクローンできれば検証リポジトリに取り込む。デプロイは必須で、別環境で行う"}
+{"ts": "2026-11-30T10:16:16+09:00", "intent": "20261130-setup-gennai-oss", "phase": "construction", "type": "report", "actor": "ai", "summary": "genai-web のライセンスを確認（コードMIT、ドキュメントCC BY 4.0）。AIツールの設定やフックが含まれないことを確認し gennai/ に写した"}

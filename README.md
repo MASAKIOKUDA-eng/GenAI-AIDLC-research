@@ -6,6 +6,7 @@
 
 | 置き場所 | 中身 |
 |---|---|
+| `gennai/` | 源内 OSS（digital-go-jp/genai-web）の写し。出典とライセンスは `gennai/UPSTREAM.md` |
 | `CLAUDE.md` | AI に守らせる進め方とセキュリティのルール |
 | `aidlc/README.md` | AI-DLC のフェーズとゲート、ログの形式、使い方 |
 | `aidlc/templates/` | 要件、計画、反映、監査ログ、レビューのひな形 |
@@ -17,13 +18,17 @@
 
 ## 検証するシナリオ（予定）
 
-- 利用中の生成 AI モデルの提供終了に伴う、後継モデルへの切り替え
+- 利用中の生成 AI モデルの提供終了に伴う、後継モデルへの切り替え（`gennai/packages/cdk` の `modelIds` を変更し、検証環境へデプロイして確認する）
 
 ## テスト
 
 ```bash
 python3 -I -m unittest discover -s tests
 ```
+
+## ライセンス
+
+`gennai/` 以下は Digital Agency of Japan の著作物で、コードは MIT License、ドキュメント・画像・図は CC BY 4.0 です。それ以外のファイルは、このリポジトリの作者によるものです。
 
 ## セキュリティ
 
