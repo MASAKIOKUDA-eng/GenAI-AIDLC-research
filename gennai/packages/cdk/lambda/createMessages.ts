@@ -1,0 +1,156 @@
+import { domainToUnicode, URL } from 'node:url';
+import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
+import { CreateMessagesRequest, ExtraData, ToBeRecordedMessage, UsageCostEntry } from 'genai-web';
+import { findChatById } from './repository/chatRepository';
+import { batchCreateMessages } from './repository/messageRepository';
+
+const FILE_UPLOAD_BUCKET_NAME = process.env.BUCKET_NAME!;
+const MAX_MESSAGE_CONTENT_BYTES = 400 * 1024;
+
+// usage の必須フィールド（model / inputTokens / outputTokens / totalTokens）が
+// すべて妥当な値であるエントリのみ採用し、それ以外の要素は除外する。
+// 当該フィールド全体が壊れている場合は undefined を返し、保存時にフィールドごと落とす。
+export const sanitizeUsageCostHistory = (raw: unknown): UsageCostEntry[] | undefined => {
+  if (!Array.isArray(raw)) return undefined;
+  const sanitized: UsageCostEntry[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    const usage = e.usage as Record<string, unknown> | undefined;
+    if (
+      !usage ||
+      typeof usage.model !== 'string' ||
+      usage.model.length === 0 ||
+      typeof usage.inputTokens !== 'number' ||
+      !Number.isFinite(usage.inputTokens) ||
+      typeof usage.outputTokens !== 'number' ||
+      !Number.isFinite(usage.outputTokens) ||
+      typeof usage.totalTokens !== 'number' ||
+      !Number.isFinite(usage.totalTokens)
+    ) {
+      continue;
+    }
+    sanitized.push(entry as UsageCostEntry);
+  }
+  return sanitized.length > 0 ? sanitized : undefined;
+};
+
+const isValidExtraData = (extra: ExtraData, bucketName: string): boolean => {
+  const allowed_host = `${bucketName}.s3.${process.env.AWS_REGION}.amazonaws.com`;
+  const allowed_ports = new Set(['', '443']);
+
+  // Reject control characters, backslashes, and “look‑alike” slashes up‑front.
+  if (/[\x00-\x1f\x7f]|\\|⁄|∕|／/i.test(extra.source.data)) return false;
+
+  // Block percent‑encoded (or double‑encoded) slashes and backslashes.
+  // This prevents open‑redirect and path‑traversal tricks like %2F or %252F.&#8203;:contentReference[oaicite:2]{index=2}
+  if (/%25(?:2f|5c)|%(?:2f|5c)/i.test(extra.source.data)) return false;
+
+  // Check if extra data is able to parse as a url
+  if (!URL.canParse(extra.source.data)) return false;
+
+  // Parse URL and reject it if not https or contains username/password
+  const parsed = new URL(extra.source.data);
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return false;
+
+  // Apply IDNA normalisation
+  const host = domainToUnicode(parsed.hostname).toLowerCase().replace(/\.$/, '');
+  if (host !== allowed_host) return false;
+
+  return allowed_ports.has(parsed.port);
+};
+
+export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
+  try {
+    const req: CreateMessagesRequest = JSON.parse(event.body!);
+    const userId: string = event.requestContext.authorizer!.claims['sub'];
+    const chatId = event.pathParameters!.chatId!;
+
+    // Authorization check: Verify if the specified chat belongs to the user
+    const chat = await findChatById(userId, chatId);
+    if (chat === null) {
+      return {
+        statusCode: 403,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*',
+        },
+        body: JSON.stringify({
+          message: 'You do not have permission to post messages in the chat.',
+        }),
+      };
+    }
+
+    if (req.messages) {
+      for (const message of req.messages) {
+        if (message.extraData && message.extraData.length > 0) {
+          for (const extra of message.extraData) {
+            if (!isValidExtraData(extra, FILE_UPLOAD_BUCKET_NAME)) {
+              return {
+                statusCode: 400,
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Access-Control-Allow-Origin': '*',
+                },
+                body: JSON.stringify({
+                  message: 'Invalid extraData',
+                }),
+              };
+            }
+          }
+        }
+      }
+    }
+
+    const sanitizedMessages: ToBeRecordedMessage[] = req.messages.map((m) => {
+      const sanitized = sanitizeUsageCostHistory(
+        (m as { usageCostHistory?: unknown }).usageCostHistory,
+      );
+      if (sanitized === undefined) {
+        const { usageCostHistory: _omit, ...rest } = m as ToBeRecordedMessage & {
+          usageCostHistory?: unknown;
+        };
+        return rest as ToBeRecordedMessage;
+      }
+      return { ...m, usageCostHistory: sanitized };
+    });
+
+    for (const m of sanitizedMessages) {
+      if (Buffer.byteLength(m.content, 'utf-8') > MAX_MESSAGE_CONTENT_BYTES) {
+        return {
+          statusCode: 400,
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+          },
+          body: JSON.stringify({
+            message: 'メッセージの内容が大きすぎます。内容を短くしてから送信してください。',
+          }),
+        };
+      }
+    }
+
+    const messages = await batchCreateMessages(sanitizedMessages, userId, chatId);
+
+    return {
+      statusCode: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+      },
+      body: JSON.stringify({
+        messages,
+      }),
+    };
+  } catch (error) {
+    console.error(error);
+    return {
+      statusCode: 500,
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+      },
+      body: JSON.stringify({ message: 'Internal Server Error' }),
+    };
+  }
+};

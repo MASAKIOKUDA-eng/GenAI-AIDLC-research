@@ -1,0 +1,10 @@
+[tools]
+node = "24.22.1"
+npm = "12.0.1"
+pinact = "3.9.0"
+
+
+[tasks]
+patch = "npm version patch --no-tag"
+minor = "npm version minor --no-tag"
+major = "npm version major --no-tag"
