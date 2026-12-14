@@ -40,3 +40,6 @@
 {"ts": "2026-12-14T22:02:22+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "decision", "actor": "ai", "gate": "G4", "summary": "AIはcdk deployやAWSの操作を行わない決まり（CLAUDE.md、操作の禁止設定）のため反映は実行しない。情シスが自分の端末で実行するコマンドを順に示す。変更は未コミットのため、コミットの了承を再度求める"}
 {"ts": "2026-12-14T22:02:39+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "answer", "actor": "human", "summary": "変更を作業用ブランチにコミットしてよい。コミット番号をG3の承認の記録に追記し、承認のあとに保存したことも書く"}
 {"ts": "2026-12-14T22:02:50+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "instruction", "actor": "human", "gate": "G4", "summary": "動かしてください（反映の実行を再度依頼）"}
+{"ts": "2026-12-14T22:03:02+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "change", "actor": "ai", "gate": "G3", "summary": "変更をブランチaidlc/20261214-model-switchにコミット（e4fdf5d）。G3の承認の記録に、承認のあとに保存したこととコミット番号を追記。operations.mdのコミット欄も記入"}
+{"ts": "2026-12-14T22:03:09+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "instruction", "actor": "human", "gate": "G4", "summary": "立ち上げるところまでやってほしい（反映の実行を三度目の依頼）"}
+{"ts": "2026-12-14T22:03:33+09:00", "intent": "20261214-model-switch", "phase": "operations", "type": "answer", "actor": "human", "summary": "作業用ブランチaidlc/20261214-model-switchをGitHubに送って（push）よい"}
