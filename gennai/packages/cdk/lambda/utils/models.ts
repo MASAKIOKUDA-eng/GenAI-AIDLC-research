@@ -108,6 +108,16 @@ const CLAUDE_OPUS_4_8_DEFAULT_PARAMS: ConverseInferenceParams = {
   maxTokens: 16384,
 };
 
+// Claude Sonnet 5.5 / Haiku 5.5 は temperature などのサンプリング設定に既定以外の値を送ると
+// 400 になるため、temperature を指定せず maxTokens のみを設定する（Opus 4.8 と同じ扱い）。
+const CLAUDE_SONNET_5_5_DEFAULT_PARAMS: ConverseInferenceParams = {
+  maxTokens: 16384,
+};
+
+const CLAUDE_HAIKU_5_5_DEFAULT_PARAMS: ConverseInferenceParams = {
+  maxTokens: 16384,
+};
+
 const CLAUDE_HAIKU_4_5_DEFAULT_PARAMS: ConverseInferenceParams = {
   maxTokens: 16384,
   temperature: 0,
@@ -173,6 +183,9 @@ const USECASE_DEFAULT_PARAMS: UsecaseConverseInferenceParams = {
 // Claude Opus 4.8 は temperature 非対応のため、ユースケース別パラメータでも
 // temperature を指定しない（USECASE_DEFAULT_PARAMS の /rag.temperature を混入させない）。
 const OPUS_4_8_USECASE_PARAMS: UsecaseConverseInferenceParams = {};
+
+// Claude Sonnet 5.5 / Haiku 5.5 も temperature を送れないため、ユースケース別パラメータを空にする。
+const CLAUDE_5_5_USECASE_PARAMS: UsecaseConverseInferenceParams = {};
 
 // guardrail 設定
 const createGuardrailConfig = (): GuardrailConverseConfigParams | undefined => {
@@ -923,6 +936,26 @@ export const BEDROCK_TEXT_GEN_MODELS: {
     extractConverseStreamOutputText: (body: ConverseStreamOutput) => string;
   };
 } = {
+  'jp.anthropic.claude-sonnet-5-5': {
+    defaultParams: CLAUDE_SONNET_5_5_DEFAULT_PARAMS,
+    usecaseParams: CLAUDE_5_5_USECASE_PARAMS,
+    promptCacheTtl: '1h',
+    conversationCache: { ttl: CONVERSATION_CACHE_TTL_5M },
+    createConverseCommandInput: createConverseCommandInput,
+    createConverseStreamCommandInput: createConverseStreamCommandInput,
+    extractConverseOutputText: extractConverseOutputText,
+    extractConverseStreamOutputText: extractConverseStreamOutputText,
+  },
+  'jp.anthropic.claude-haiku-5-5': {
+    defaultParams: CLAUDE_HAIKU_5_5_DEFAULT_PARAMS,
+    usecaseParams: CLAUDE_5_5_USECASE_PARAMS,
+    promptCacheTtl: '1h',
+    conversationCache: { ttl: CONVERSATION_CACHE_TTL_5M },
+    createConverseCommandInput: createConverseCommandInput,
+    createConverseStreamCommandInput: createConverseStreamCommandInput,
+    extractConverseOutputText: extractConverseOutputText,
+    extractConverseStreamOutputText: extractConverseStreamOutputText,
+  },
   'jp.anthropic.claude-haiku-4-5-20251001-v1:0': {
     defaultParams: CLAUDE_HAIKU_4_5_DEFAULT_PARAMS,
     usecaseParams: USECASE_DEFAULT_PARAMS,

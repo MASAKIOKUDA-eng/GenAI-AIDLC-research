@@ -124,12 +124,11 @@ export const stackInputSchema = z
     modelIds: z
       .array(z.string())
       .default([
-        'jp.anthropic.claude-sonnet-4-6',
-        'amazon.nova-lite-v1:0',
-        'jp.anthropic.claude-haiku-4-5-20251001-v1:0',
-        'jp.anthropic.claude-sonnet-4-5-20250929-v1:0',
+        'jp.anthropic.claude-sonnet-5-5',
+        'jp.anthropic.claude-haiku-5-5',
+        'jp.anthropic.claude-opus-4-8',
       ]),
-    defaultModelId: z.string().default('jp.anthropic.claude-sonnet-4-6'),
+    defaultModelId: z.string().default('jp.anthropic.claude-sonnet-5-5'),
     imageGenerationModelIds: z.array(z.string()).default(['amazon.nova-canvas-v1:0']),
     endpointNames: z.array(z.string()).default([]),
     crossAccountBedrockRoleArn: z.string().nullish(),

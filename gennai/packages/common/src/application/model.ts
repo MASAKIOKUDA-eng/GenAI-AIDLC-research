@@ -27,6 +27,16 @@ const MODEL_FEATURE: Record<string, FeatureFlags> = {
 export const modelMetadata: Record<string, ModelMetadata> = {
   // ==== Text ===
   // Anthropic
+  'jp.anthropic.claude-sonnet-5-5': {
+    flags: MODEL_FEATURE.TEXT_DOC_IMAGE_REASONING,
+    displayName: 'Claude Sonnet 5.5',
+    description: 'バランス型。ふだん使いに向く',
+  },
+  'jp.anthropic.claude-haiku-5-5': {
+    flags: MODEL_FEATURE.TEXT_DOC_IMAGE_REASONING,
+    displayName: 'Claude Haiku 5.5',
+    description: '高速・低コスト。分類などの定型処理が得意',
+  },
   'jp.anthropic.claude-haiku-4-5-20251001-v1:0': {
     flags: MODEL_FEATURE.TEXT_DOC_IMAGE_REASONING,
     displayName: 'Claude Haiku 4.5',

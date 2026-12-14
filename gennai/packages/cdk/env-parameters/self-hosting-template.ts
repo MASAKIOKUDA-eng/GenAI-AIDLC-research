@@ -248,16 +248,18 @@ export const selfHostingTemplateParams: Partial<StackInput> = {
    * デフォルトで提供される機能を非表示にする設定
    * 各機能を個別に非表示にできます
    */
-  // hiddenUseCases: {
-  //   generate: false,    // テキスト生成
-  //   summarize: false,   // 要約
-  //   editorial: false,   // 文章校正
-  //   translate: false,   // 翻訳
-  //   webContent: false,  // Webコンテンツ取得
-  //   image: false,       // 画像生成
-  //   video: false,       // 動画解析
-  //   diagram: false,     // ダイアグラム生成
-  // },
+  // 画像生成の Nova Canvas（amazon.nova-canvas-v1:0）は 2026-09-30 に提供終了したため、
+  // 後継の画像生成モデルを設定するまで画像生成を非表示にする。
+  hiddenUseCases: {
+    // generate: false,    // テキスト生成
+    // summarize: false,   // 要約
+    // editorial: false,   // 文章校正
+    // translate: false,   // 翻訳
+    // webContent: false,  // Webコンテンツ取得
+    image: true, // 画像生成
+    // video: false,       // 動画解析
+    // diagram: false,     // ダイアグラム生成
+  },
 
   /**
    * ホームページ用おすすめGovAI情報
@@ -304,15 +306,26 @@ export const selfHostingTemplateParams: Partial<StackInput> = {
   /**
    * モデルID一覧
    * オプション
-   * デフォルト: Claude 3.5 Sonnet, Claude 3.5 Haiku, Amazon Nova models
+   * デフォルト: Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 4.8（いずれも jp. 推論プロファイル）
    * 使用するBedrockモデルのIDリスト
    * 利用可能なモデルはリージョンによって異なります
+   * 推論を国内（東京・大阪）で処理するため、jp. の推論プロファイルだけを指定する。
+   * global. や apac. などの国外で処理されうるプロファイルは指定しない
+   * cdk.json と lib/stack-input.ts の既定値と同じ中身にそろえる（tests/invariants/model-ids-consistency.test.ts で確認）
    */
   modelIds: [
-    'amazon.nova-lite-v1:0',
-    'jp.anthropic.claude-haiku-4-5-20251001-v1:0',
-    'jp.anthropic.claude-sonnet-4-5-20250929-v1:0',
+    'jp.anthropic.claude-sonnet-5-5',
+    'jp.anthropic.claude-haiku-5-5',
+    'jp.anthropic.claude-opus-4-8',
   ],
+
+  /**
+   * 既定のモデルID
+   * オプション
+   * デフォルト: 'jp.anthropic.claude-sonnet-5-5'
+   * 画面を開いたときに最初から選ばれているモデル。modelIds に含まれ、先頭にあること
+   */
+  defaultModelId: 'jp.anthropic.claude-sonnet-5-5',
 
   /**
    * 画像生成モデルID一覧
