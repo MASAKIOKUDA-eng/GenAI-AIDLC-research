@@ -188,3 +188,18 @@
 {"ts": "2026-12-14T22:07:50+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["python3", "cd", "python3", "<other>", "<other>", "<other>", "assert", "<other>", "<other>", "<other>"]}
 {"ts": "2026-12-14T22:07:57+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "Stop"}
 {"ts": "2026-12-14T22:08:48+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "UserPromptSubmit"}
+{"ts": "2026-12-14T22:08:55+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cd", "python3", "echo", "2026-12-14", "<other>", "<other>", "<other>", "<other>", "git", "git"]}
+{"ts": "2026-12-14T22:08:55+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Skill", "success": true}
+{"ts": "2026-12-14T22:08:59+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["ls", "find", "head"]}
+{"ts": "2026-12-14T22:08:59+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "UserPromptSubmit"}
+{"ts": "2026-12-14T22:09:12+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cd", "cat", "find", "head"]}
+{"ts": "2026-12-14T22:09:15+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cd", "cat", "sed", "grep", "head"]}
+{"ts": "2026-12-14T22:09:24+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["python3", "import", "for", "for", "<other>", "for", "for", "<other>", "for", "<other>"]}
+{"ts": "2026-12-14T22:09:32+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["grep", "sort", "grep", "sort", "uniq", "sort", "head"]}
+{"ts": "2026-12-14T22:10:17+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Write", "path": "aidlc/intents/20261214-model-switch/report.md"}
+{"ts": "2026-12-14T22:10:17+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "UserPromptSubmit"}
+{"ts": "2026-12-14T22:10:21+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cd", "ls", "ls", "head", "find", "head"]}
+{"ts": "2026-12-14T22:10:26+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cd", "python3", "import", "for", "for", "<other>", "or", "if", "<other>", "or"]}
+{"ts": "2026-12-14T22:10:35+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Edit", "path": "aidlc/intents/20261214-model-switch/report.md"}
+{"ts": "2026-12-14T22:10:48+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["cat", "import", "def", "for", "<other>", "or", "if", "<other>", "for", "for"]}
+{"ts": "2026-12-14T22:10:54+09:00", "intent": "20261214-model-switch", "session": "be78f3aacc99", "event": "PostToolUse", "tool": "Bash", "programs": ["sed", "grep", "python3", "import", "s", "s", "for", "t", "if", "<other>"]}
